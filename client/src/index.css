@@ -1,0 +1,74 @@
+/* =====================================================================
+   Online Ludo – global theme.
+   Deep burgundy, antique gold, ivory. Game-screen styles live in game/game.css,
+   board styles in board/board.css.
+   ===================================================================== */
+:root {
+  color-scheme: dark;
+  --wine-950: #1d0409; --wine-900: #260610; --wine-800: #34091a; --wine-700: #4a0f21; --wine-600: #5e1628;
+  --gold: #c9a24a; --gold-hi: #efd48e; --gold-lo: #8a6628;
+  --ivory: #f8edd4; --cream: #f3e3bd; --ink: #5a1226;
+  --ok: #62d26f; --rose: #ffb0b0;
+  --serif: "Cormorant Garamond", "Cormorant", "Playfair Display", Georgia, "Times New Roman", serif;
+  font-family: var(--serif);
+  color: var(--ivory);
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box; }
+html { background: var(--wine-900); }
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    url("./assets/board/grain.webp"),
+    radial-gradient(130% 90% at 50% -10%, #5a1426 0%, #3a0b17 46%, #260610 100%);
+  background-color: var(--wine-900);
+  background-attachment: fixed;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+#root { width: 100%; display: flex; justify-content: center; }
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+
+/* ---------- pre-game screens (name / lobby): same heritage look, simple layout ---------- */
+.card {
+  margin: auto; width: min(92vw, 360px);
+  display: flex; flex-direction: column; gap: .9rem; text-align: center;
+  padding: 1.6rem 1.4rem; border-radius: 14px;
+  background: linear-gradient(#4a0f21e6, #34091ae6);
+  border: 1px solid var(--gold);
+  box-shadow: 0 0 0 3px var(--wine-900), 0 0 0 4px #c9a24a66, 0 22px 40px -12px #000c;
+}
+.card h1 {
+  margin: 0; font: 700 2.4rem/1.1 var(--serif);
+  background: linear-gradient(#fff3cf, #e9c978 60%, #b98a35); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.card p { margin: 0; }
+.card input {
+  font: 600 1.15rem var(--serif); padding: .7rem; border-radius: 12px; text-align: center;
+  border: 1.5px solid var(--gold); background: var(--ivory); color: var(--ink);
+}
+.card input::placeholder { color: #9a7a6a; }
+.card button {
+  font: 700 1.2rem var(--serif); padding: .7rem 1.2rem; border-radius: 14px;
+  border: 1.5px solid var(--gold); color: var(--ink);
+  background: linear-gradient(#fff7e3, #f1dcae 60%, #e4c98f);
+  box-shadow: inset 0 0 0 2px #f6e9c8, 0 4px 10px #0007;
+  transition: transform .12s ease, box-shadow .2s ease;
+}
+.card button:active:not(:disabled) { transform: translateY(1px) scale(.985); box-shadow: inset 0 0 0 2px #f6e9c8, 0 1px 4px #0008; }
+.card button:disabled { opacity: .4; }
+.card button.ghost { background: transparent; color: var(--gold-hi); box-shadow: none; }
+.or, .muted { color: #d9bf9a; font-size: 1rem; margin: 0; }
+.err { color: var(--rose); margin: 0; }
+.code { font: 700 2.6rem var(--serif); letter-spacing: .35rem; color: var(--gold-hi); }
+.players { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+.players li { padding: .35rem .85rem; background: #2b0914; border-radius: 999px; border: 1px solid #c9a24a66; font-size: 1.1rem; }
+.players li.turn { border-color: var(--gold-hi); }
+.players em { color: #c9a0a0; font-size: .9rem; }
+.dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .4rem; box-shadow: 0 0 0 1px #0006; }

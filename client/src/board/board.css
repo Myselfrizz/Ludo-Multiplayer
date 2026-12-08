@@ -1,0 +1,59 @@
+/* ===== Ludo board: frame, active yard, tokens, highlights ===== */
+
+/* The painted board sits in a layered antique-gold edge. Size comes from the layout (--board). */
+.boardFrame {
+  position: relative;
+  width: var(--board, 100%);
+  aspect-ratio: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #35403a;
+  box-shadow:
+    0 0 0 1.5px var(--gold),
+    0 0 0 3.5px #2b0710,
+    0 0 0 4.5px color-mix(in srgb, var(--gold) 55%, transparent),
+    0 14px 26px -6px #000c,
+    0 2px 6px #0008;
+}
+.boardFrame::after { /* faint inner sheen so the painting reads as lacquered paper */
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  box-shadow: inset 0 0 0 1px #ffffff14, inset 0 0 18px #0000004d;
+}
+.board { display: block; width: 100%; height: 100%; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+
+/* --- tokens: positioned in artwork pixels, glide square by square --- */
+.tok { transition: transform .19s linear; }
+.tokShadow { fill: #000; opacity: .32; }
+.tokBody { transform-box: fill-box; transform-origin: center bottom; transition: transform .2s ease-out; }
+.tok.picked .tokBody { transform: scale(1.16) translateY(-2px); }
+.hop { transform-box: fill-box; transform-origin: center bottom; animation: hop .19s ease-out; }
+@keyframes hop {
+  0%   { transform: translateY(0) scale(1.06, .9); }
+  50%  { transform: translateY(-7px) scale(.96, 1.1); }
+  100% { transform: translateY(0) scale(1.06, .9); }
+}
+
+/* --- movable tokens: slow golden ring + destination marker --- */
+.hit { cursor: pointer; outline: none; }
+.hit:focus-visible .tokRing { filter: drop-shadow(0 0 3px #fff); }
+.tokRing { transform-box: fill-box; transform-origin: center; animation: tokRing 1.6s ease-in-out infinite; pointer-events: none; }
+.tokRing.chosen { animation: none; }
+@keyframes tokRing { 0%, 100% { transform: scale(.95); opacity: .95; } 50% { transform: scale(1.1); opacity: .5; } }
+.destMark { pointer-events: none; animation: destFade .25s ease-out both; }
+@keyframes destFade { from { opacity: 0; } to { opacity: .9; } }
+
+/* --- active player's home: slow ease-in-out breathing; fades between turns --- */
+.yardLive { opacity: 0; transition: opacity .7s ease-in-out; pointer-events: none; }
+.yardLive.on { opacity: 1; }
+.breatheFill { animation: breatheFill 3.2s ease-in-out infinite; }
+.breatheHalo { animation: breatheHalo 3.2s ease-in-out infinite; }
+.breatheLine { animation: breatheLine 3.2s ease-in-out infinite; }
+@keyframes breatheFill { 0%, 100% { opacity: .02; } 50% { opacity: .14; } }
+@keyframes breatheHalo { 0%, 100% { opacity: .1; } 50% { opacity: .34; } }
+@keyframes breatheLine { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .breatheFill, .breatheHalo, .breatheLine, .tokRing, .hop, .destMark { animation: none; }
+  .breatheHalo { opacity: .25; } .breatheLine { opacity: .85; }
+  .tokBody, .yardLive { transition: none; }
+}
